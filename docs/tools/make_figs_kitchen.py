@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Report figures for 四时食记."""
 import os
 
@@ -28,11 +28,11 @@ def rounded(d, rect, fill, outline=None, r=16, width=2):
     d.rounded_rectangle(rect, radius=r, fill=fill, outline=outline, width=width)
 
 
-W, H = 1640, 1180
+W, H = 1640, 1100
 img = Image.new("RGB", (W, H), BG)
 d = ImageDraw.Draw(img)
-d.text((40, 26), "图2.1  系统架构图（独立完成，全部模块由本人负责）", font=f_title, fill=TEXT)
-d.text((40, 78), "分层：表现层 → 组件层 → 会话层 → 规则引擎层 → 数据层 → 持久层", font=f_small, fill=MUTED)
+d.text((40, 26), "分层：表现层 → 组件层 → 会话层 → 规则引擎层 → 数据层 → 持久层    ｜    独立完成，图中全部模块均由本人负责",
+       font=f_small, fill=MUTED)
 
 layers = [
     ("表现层（ArkUI 页面）", ["Index 封面", "StoryPage 剧情", "EndingPage 结局", "EndingsPage 图鉴", "CluesPage 食记本"],
@@ -49,7 +49,7 @@ layers = [
      "store: seasonal_kitchen_store；food_save_v1 存档 JSON；food_endings_v1 图鉴；food_best_v1 最佳分；put + flush"),
 ]
 
-y = 130
+y = 86
 for title, boxes, note in layers:
     h = 150
     rounded(d, (40, y, W - 40, y + h), CARD, LINE, 18)
@@ -89,7 +89,6 @@ def arrow2(x, y1, y2, color=(140, 110, 80)):
     d2.polygon([(x, y2), (x - 11, y2 - 16), (x + 11, y2 - 16)], fill=color)
 
 
-d2.text((40, 24), "图3.1  “四时食记”模块业务流程图", font=f_title, fill=(52, 38, 26))
 x0, x1 = 300, 1020
 cx = (x0 + x1) // 2
 flow = [
@@ -119,6 +118,7 @@ d2.polygon([(x1, 480), (x1 + 16, 472), (x1 + 16, 488)], fill=(150, 130, 110))
 d2.text((x1 + 16, 560), "否：进入下一场景\n（回到展示）", font=f_small, fill=(120, 100, 80))
 d2.text((cx + 20, 1024), "是", font=f_small, fill=(170, 100, 50))
 
+img2 = img2.crop((0, 60, W2, H2))
 img2.save(os.path.join(OUT, "fig3_flow.png"))
 print("flow", img2.size)
 
