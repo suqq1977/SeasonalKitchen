@@ -8,6 +8,7 @@
 - **开发环境**：DevEco Studio 5.0.5 Release，HarmonyOS SDK API 17（Compatible SDK 5.0.5(17)），Stage 模型，ArkTS / ArkUI
 - **包名**：`com.example.seasonalkitchen`
 - **工程目录**：`SeasonalKitchen/`（entry 单模块）
+- **软件需求说明书**：[docs/软件需求说明书.md](docs/软件需求说明书.md)（Word 版：[docs/软件需求说明书.docx](docs/软件需求说明书.docx)）
 
 ---
 

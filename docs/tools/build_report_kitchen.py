@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Build the final course report for 四时食记."""
 import copy
 import os
@@ -11,8 +11,8 @@ from docx.shared import Cm, Pt, RGBColor
 from docx.text.paragraph import Paragraph
 
 TPL = r"C:\Users\17919\Desktop\上机报告\hw\移动应用开发基础_期末大作业个人报告模板.docx"
-OUT = r"C:\Users\17919\Desktop\新建文件夹\移动应用开发基础_期末大作业个人报告-四时食记-24物联2-胡恺-20240313226.docx"
-FIG = r"C:\Users\17919\Desktop\新建文件夹\kitchen_tmp\report_figs"
+OUT = r"C:\Users\17919\Desktop\新建文件夹\移动应用开发基础-20240313226-胡恺-期末大作业报告.docx"
+FIG = r"F:\hellohuawei\SeasonalKitchen\docs\report"
 
 doc = Document(TPL)
 
@@ -205,8 +205,9 @@ fill_block(p28, [
 
 # ------------------------------------------------------------------ 1.3 需求完成情况
 fill_block(p30, [
-    p("本作品按照期末大作业“主题一：交互式剧情探索与多分支决策系统”的要求独立完成。本作品未单列《需求说明书》，"
-      "需求来源即主题一说明，需求与完成情况的对应关系如下："),
+    p("本作品按照期末大作业“主题一：交互式剧情探索与多分支决策系统”的要求独立完成，并按照作业要求在开发前编写了《软件需求说明书》，"
+      "说明了功能模块、整体架构、成员分工、模块接口、数据结构与存储方式，已保存于 GitHub 仓库 docs/软件需求说明书.md（另有 Word 版）。"
+      "需求来源为主题一说明与《软件需求说明书》，需求与完成情况的对应关系如下："),
     p("（1）剧情探索：完成。作品包含序章、春、夏、秋、冬与终章，21 个可交互剧情节点与 5 个结局场景（共 26 个场景），"
       "覆盖小馆、后厨、菜市场、老屋、医院、车站等场景，对应 game/Story.ets 与 pages/StoryPage.ets。"),
     p("（2）用户交互与条件判断：完成。每个选项可带 require 条件（clue / noClue / flag / noFlag / clueCount / trustMin / "
@@ -470,6 +471,8 @@ fill_block(p51, [
     code(page_code),
     p("代码设计要点：数据与规则分离，Story 只描述“有什么”，GameEngine 决定“能不能做、做了什么、算不算赢”；状态推进采用不可变"
       "风格，任何一步都可以从上一状态重放；所有非法输入都有明确错误码，便于界面提示与测试断言。"),
+    p("以上代码对应的 Git 提交：数据模型 8bd7bf4、剧情数据 9674b39、规则引擎与会话 850ba4a、页面与组件 78bf298、"
+      "单元测试 04a96b3，完整记录见表 4.1 与仓库提交历史。"),
 ])
 
 # ------------------------------------------------------------------ 4.2 技术应用
