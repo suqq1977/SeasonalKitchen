@@ -162,14 +162,14 @@ def fig(name, width):
 cover = doc.paragraphs
 for r in cover[10].runs:
     if r.underline and "24物联" in r.text:
-        # 与其它栏目保持等宽下划线（约 33 个字符宽），班级居中
-        r.text = " " * 13 + "24物联2" + " " * 13
+        # 与其它栏目保持等宽下划线，班级居中
+        r.text = " " * 13 + "24物联2" + " " * 12
     elif r.underline:
         r.text = ""
 for r in cover[11].runs:
     if r.underline:
-        # 与模板的 33 个字符等宽下划线对齐，姓名居中
-        r.text = "             胡恺" + " " * 15
+        # 与学院、学号栏目的下划线等宽，姓名居中
+        r.text = " " * 14 + "胡恺" + " " * 15
 for r in cover[12].runs:
     if r.underline:
         r.text = " " * 11 + "20240313226" + " " * 11
