@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """Build the final course report for 四时食记."""
 import copy
 import os
@@ -161,14 +161,18 @@ def fig(name, width):
 # ------------------------------------------------------------------ cover
 cover = doc.paragraphs
 for r in cover[10].runs:
-    if "24物联" in r.text:
-        r.text = "    24物联2        "
+    if r.underline and "24物联" in r.text:
+        # 与其它栏目保持等宽下划线（约 33 个字符宽），班级居中
+        r.text = " " * 13 + "24物联2" + " " * 13
+    elif r.underline:
+        r.text = ""
 for r in cover[11].runs:
     if r.underline:
-        r.text = "胡恺                    "
+        # 与模板的 33 个字符等宽下划线对齐，姓名居中
+        r.text = "             胡恺" + " " * 15
 for r in cover[12].runs:
     if r.underline:
-        r.text = "20240313226               "
+        r.text = " " * 11 + "20240313226" + " " * 11
 
 phs = []
 for para in doc.paragraphs:
