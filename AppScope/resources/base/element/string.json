@@ -1,0 +1,8 @@
+﻿{
+  "string": [
+    { "name": "app_name", "value": "四时食记" },
+    { "name": "module_desc", "value": "二十四节气 · 小馆经营 · 多分支叙事" },
+    { "name": "EntryAbility_desc", "value": "四时食记：节气小馆的四季" },
+    { "name": "EntryAbility_label", "value": "四时食记" }
+  ]
+}
