@@ -184,7 +184,7 @@ info = [
     ("姓名（学号）", "胡恺（20240313226）"),
     ("GitHub账号", "suqq1977"),
     ("GitHub仓库链接", "https://github.com/suqq1977/SeasonalKitchen"),
-    ("小组成员", "无（独立完成）"),
+    ("小组成员", "胡恺"),
     ("开发环境", "DevEco Studio 5.0.5 Release；HarmonyOS SDK API 17（Compatible SDK 5.0.5(17)）"),
 ]
 for ri, (_, value) in enumerate(info, start=1):
@@ -259,7 +259,7 @@ fill_block(p37, [
 
 # ------------------------------------------------------------------ 2.3 本人职责
 fill_block(p39, [
-    p("本人独立完成全部工作（小组成员：无），包括：数据建模与剧情设计（game/GameTypes.ets、game/Story.ets）；规则引擎"
+    p("本人独立完成全部工作（团队成员：胡恺），包括：数据建模与剧情设计（game/GameTypes.ets、game/Story.ets）；规则引擎"
       "（game/GameEngine.ets）；会话与持久化（game/GameSession.ets、data/PreferencesStorage.ets、data/AppSession.ets）；"
       "五个页面与三个自定义组件（pages/、components/、theme/）；封面、十二张场景/结局插画与图标的生成；22 个单元测试"
       "（entry/src/test/LocalUnit.test.ets）；README、通关录屏与报告。Git 提交记录见表 4.1。"),
@@ -690,6 +690,27 @@ def fix_page_number_footer():
 
 
 fix_page_number_footer()
+
+
+def fix_table_headers():
+    """表头不再跨页重复；数据表的表头与首行保持在同一页，行内不允许断开。"""
+    for ti, t in enumerate(doc.tables):
+        for tr in t._tbl.tr_lst:
+            trPr = tr.find(qn('w:trPr'))
+            if trPr is not None:
+                th = trPr.find(qn('w:tblHeader'))
+                if th is not None:
+                    trPr.remove(th)
+                if ti >= 4 and trPr.find(qn('w:cantSplit')) is None:
+                    trPr.append(OxmlElement('w:cantSplit'))
+        if ti >= 4:
+            # 表头与首行数据保持在同一页，避免出现“只有表头”的孤行
+            for c in t.rows[0].cells:
+                for para in c.paragraphs:
+                    para.paragraph_format.keep_with_next = True
+
+
+fix_table_headers()
 
 doc.save(OUT)
 print("saved", OUT)
