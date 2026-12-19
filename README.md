@@ -76,12 +76,24 @@
 |---|---|
 | ![](docs/screenshots/23_archive.jpg) | ![](docs/screenshots/24_home.jpg) |
 
+| 五个结局全部解锁：结局图鉴 5/5 | 五结局后重启：继续营业（5/5） |
+|---|---|
+| ![](docs/screenshots/25_endings_all.jpg) | ![](docs/screenshots/26_home_all.jpg) |
+
 ### 操作录屏
+
+**完整录屏（含全部 5 个结局）**：[docs/demo_all_endings.mp4](docs/demo_all_endings.mp4)
+
+- 时长 4 分 54 秒，真实模拟器操作录屏（1260×2720 采集，540×1166 输出，按真实节奏合成）。
+- 依次演示 5 个结局：圆满「四时食记」→ 未竟「小馆还在」→ 遗憾「流量来了」→ 未竟「他乡新灶」→ 悲剧「打烊」，
+  最后进入结局图鉴确认 5/5 全部解锁。
+- 采集与合成脚本：`docs/tools/record_all_endings.py`、`docs/tools/encode_recording.py`。
+
+**节选预览（GIF）**：
 
 ![demo](docs/demo.gif)
 
-`docs/demo.gif` 为从“重新开张”到“四时食记”完整通关过程的真实录屏（34 帧，约 30 秒），
-由 DevEco Studio 的 Phone 模拟器实时画面逐帧录制生成。
+`docs/demo.gif` 为上述完整录屏的节选（129 帧，约 65 秒），由 DevEco Studio 的 Phone 模拟器实时画面逐帧采集生成。
 
 ---
 

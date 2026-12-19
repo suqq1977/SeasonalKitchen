@@ -1,10 +1,10 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """Report figures for 四时食记."""
 import os
 
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = r"C:\Users\17919\Desktop\新建文件夹\kitchen_tmp\report_figs"
+OUT = r"F:\hellohuawei\SeasonalKitchen\docs\report"
 SHOTS = r"F:\hellohuawei\SeasonalKitchen\docs\screenshots"
 os.makedirs(OUT, exist_ok=True)
 
@@ -157,6 +157,6 @@ montage([
 ], "fig6_run.png", cols=3, panel_w=300)
 
 montage([
-    ("24_home.jpg", "强制结束后重启：继续营业与营业结果"),
-    ("22_endings.jpg", "结局图鉴：1/5 已解锁"),
+    ("26_home_all.jpg", "强制结束后重启：继续营业（5/5）"),
+    ("25_endings_all.jpg", "结局图鉴：5/5 全部解锁"),
 ], "fig6_restore.png", cols=2, panel_w=330)
