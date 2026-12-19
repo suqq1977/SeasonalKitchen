@@ -2,6 +2,7 @@
 """Build the final course report for 四时食记."""
 import copy
 import os
+import sys
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -11,7 +12,7 @@ from docx.shared import Cm, Pt, RGBColor
 from docx.text.paragraph import Paragraph
 
 TPL = r"C:\Users\17919\Desktop\上机报告\hw\移动应用开发基础_期末大作业个人报告模板.docx"
-OUT = r"C:\Users\17919\Desktop\新建文件夹\移动应用开发基础-20240313226-胡恺-期末大作业报告.docx"
+OUT = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\17919\Desktop\新建文件夹\移动应用开发基础-20240313226-胡恺-期末大作业报告.docx"
 FIG = r"F:\hellohuawei\SeasonalKitchen\docs\report"
 
 doc = Document(TPL)
@@ -272,7 +273,7 @@ fill_block(p42, [
       "choiceViews() 逐个判定 require 并给出锁定原因；点击合法选项后，引擎克隆状态、应用 effects、按 target 进入下一场景"
       "（首次进入时应用 onEnter），或按 action 进入结局判定；两种情况都先存档。随后检查压力：若压力值达到 100，"
       "直接把结局改为“打烊”。结局页读取 state.endingId 展示对应结局、计分与评级；首次解锁时同步更新图鉴与最佳分。"),
-    fig("fig3_flow.png", 12.2),
+    fig("fig3_flow.png", 10.4),
 ])
 
 # ------------------------------------------------------------------ 3.2 数据设计
@@ -579,7 +580,7 @@ fill_block(p67, [
       "“遗憾·流量来了”；去大城市学厨 → “未竟·他乡新灶”；盘店 → “悲剧·打烊”。五个结局全部解锁后，结局图鉴显示 5/5。"),
     p("完整操作过程见仓库 docs/demo_all_endings.mp4（4 分 54 秒，真实模拟器录屏，依次演示 5 个结局并最终停留在结局图鉴 5/5），"
       "节选预览见 docs/demo.gif；图 6.1 为运行界面拼图（封面、老灶、被锁定的选项、食记本面板、终章年夜、结局页）。"),
-    fig("fig6_run.png", 10.6),
+    fig("fig6_run.png", 8.5),
 ])
 
 # ------------------------------------------------------------------ 6.2 数据恢复与集成
@@ -592,7 +593,7 @@ fill_block(p70, [
       "点击“继续营业”进入最后一个结局页，说明多结局解锁记录与存档都正确持久化。"),
     p("集成结果：五个页面共享同一个 GameSession 单例，单模块工程构建通过，22 个单元测试全部通过；在模拟器上从新局到结局的完整流程"
       "与重启恢复均验证成功，5 个结局均可到达。图 6.2 为重启后的封面与结局图鉴。"),
-    fig("fig6_restore.png", 12.0),
+    fig("fig6_restore.png", 10.4),
 ])
 
 # ------------------------------------------------------------------ 6.3 个人总结
@@ -703,14 +704,74 @@ def fix_table_headers():
                     trPr.remove(th)
                 if ti >= 4 and trPr.find(qn('w:cantSplit')) is None:
                     trPr.append(OxmlElement('w:cantSplit'))
-        if ti >= 4:
-            # 表头与首行数据保持在同一页，避免出现“只有表头”的孤行
-            for c in t.rows[0].cells:
-                for para in c.paragraphs:
-                    para.paragraph_format.keep_with_next = True
+        if ti in (4, 5, 6, 7, 9):
+            # 较短的数据表整表保持在同一页
+            for row in t.rows[:-1]:
+                for c in row.cells:
+                    for para in c.paragraphs:
+                        para.paragraph_format.keep_with_next = True
 
 
 fix_table_headers()
+
+
+def find_caption_element(tbl_el):
+    e = tbl_el.getprevious()
+    while e is not None:
+        if e.tag == qn('w:p'):
+            txt = ''.join(x.text or '' for x in e.iter(qn('w:t')))
+            if txt.strip().startswith('表'):
+                return e
+        e = e.getprevious()
+    return None
+
+
+def split_table_with_continuation(table, last_row_index, cont_caption):
+    """把跨页的表格在 last_row_index 处拆成两张，第二次出现加上“续表”题注与表头。"""
+    tbl = table._tbl
+    rows = list(tbl.tr_lst)
+    if last_row_index >= len(rows) - 1:
+        return
+    t2 = copy.deepcopy(tbl)
+    rows2 = list(t2.tr_lst)
+    for tr in rows[last_row_index + 1:]:
+        tbl.remove(tr)
+    for tr in rows2[1:last_row_index + 1]:
+        t2.remove(tr)
+
+    cap_el = find_caption_element(tbl)
+    new_cap = copy.deepcopy(cap_el)
+    cap_runs = new_cap.findall(qn('w:r'))
+    for r in cap_runs[1:]:
+        new_cap.remove(r)
+    if cap_runs:
+        ts = cap_runs[0].findall(qn('w:t'))
+        if ts:
+            ts[0].text = cont_caption
+    pPr = new_cap.find(qn('w:pPr'))
+    if pPr is None:
+        pPr = OxmlElement('w:pPr')
+        new_cap.insert(0, pPr)
+    if pPr.find(qn('w:pageBreakBefore')) is None:
+        pPr.insert(0, OxmlElement('w:pageBreakBefore'))
+
+    tbl.addnext(new_cap)
+    new_cap.addnext(t2)
+
+    # 续表表头与首行保持同页
+    first_row = t2.tr_lst[0]
+    for tc in first_row.tc_lst:
+        for para in tc.iter(qn('w:p')):
+            pPr2 = para.find(qn('w:pPr'))
+            if pPr2 is None:
+                pPr2 = OxmlElement('w:pPr')
+                para.insert(0, pPr2)
+            if pPr2.find(qn('w:keepNext')) is None:
+                pPr2.append(OxmlElement('w:keepNext'))
+
+
+# 表 4.1 原在第 4 个数据行后自然换页：拆成 表 4.1 + 续表 4.1
+split_table_with_continuation(table41, 4, '续表 4.1  本人Git提交记录')
 
 doc.save(OUT)
 print("saved", OUT)
